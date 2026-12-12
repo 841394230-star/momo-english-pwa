@@ -23,12 +23,18 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-      - name: Unpack static site
+      - name: Build static site and versioned path
         run: |
-          mkdir -p site
-          unzip -q momo-english-pwa-cloudready-20261212.zip -d site
-          test -f site/index.html
-          test -f site/sw.js
+          rm -rf unpacked site
+          mkdir -p unpacked
+          unzip -q momo-english-pwa-cloudready-20261212.zip -d unpacked
+          test -f unpacked/index.html
+          test -f unpacked/sw.js
+          mkdir -p site/v2
+          cp -R unpacked/. site/
+          cp -R unpacked/. site/v2/
+          test -f site/v2/index.html
+          test -f site/v2/sw.js
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
