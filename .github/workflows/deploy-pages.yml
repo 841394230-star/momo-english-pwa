@@ -30,11 +30,12 @@ jobs:
           unzip -q momo-english-pwa-cloudready-20261212.zip -d unpacked
           test -f unpacked/index.html
           test -f unpacked/sw.js
-          mkdir -p site/v2
+          mkdir -p site/v2 site/v3
           cp -R unpacked/. site/
           cp -R unpacked/. site/v2/
-          test -f site/v2/index.html
-          test -f site/v2/sw.js
+          cp -R unpacked/. site/v3/
+          test -f site/v3/index.html
+          test -f site/v3/sw.js
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
