@@ -27,7 +27,7 @@ jobs:
         run: |
           rm -rf unpacked site
           mkdir -p unpacked
-          unzip -q momo-english-pwa-cloudready-20261212.zip -d unpacked
+          unzip -q momo-english-pwa-cloudready-20261217.zip -d unpacked
           test -f unpacked/index.html
           test -f unpacked/sw.js
           mkdir -p site/v2 site/v3
